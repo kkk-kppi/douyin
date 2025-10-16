@@ -92,7 +92,7 @@
                         <div
                           class="love"
                           :class="child.user_digged && 'loved'"
-                          @click="loved(item)"
+                          @click="loved(child)"
                         >
                           <Icon
                             icon="icon-park-solid:like"
@@ -321,8 +321,9 @@ export default {
         this.comment += `@${name} `
       }
     },
+    // 评论点赞
     loved(row) {
-      if (row.isLoved) {
+      if (row.user_digged) {
         row.digg_count--
       } else {
         row.digg_count++
